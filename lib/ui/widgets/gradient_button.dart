@@ -23,7 +23,7 @@ class GradientButton extends StatelessWidget {
       width: width,
       height: 50,
       decoration: BoxDecoration(
-        borderRadius: AppStyle.borderCircular,
+        borderRadius: .circular(50),
         gradient: LinearGradient(
           begin: .topLeft,
           end: .bottomRight,
@@ -35,7 +35,8 @@ class GradientButton extends StatelessWidget {
         style: ElevatedButton.styleFrom(
           backgroundColor: Colors.transparent,
           shadowColor: Colors.transparent,
-          shape: RoundedRectangleBorder(borderRadius: AppStyle.borderCircular),
+          shape: RoundedRectangleBorder(borderRadius: .circular(50)),
+          padding: .zero,
         ),
         child: Text(
           label,

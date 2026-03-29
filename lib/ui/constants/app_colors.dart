@@ -13,7 +13,15 @@ abstract class AppColors {
     Color(0xFFEEEDF0),
   ];
 
+  static const List<Color> secondaryBackground = [
+    Color(0x00DBD0F9),
+    Color(0xFFF3F1E9),
+    Color(0xFFF1E8ED),
+  ];
+
   // --- Цвет ---
   static const Color primaryColor = Color(0xFF90B000);
   static const Color secondaryButton = Color(0x1F767680);
+  static const Color textButton = Color(0xFF1A1A1A);
+  static const Color inputTextField = Color(0xFFE6E6E6);
 }

@@ -31,7 +31,7 @@ abstract class AppTheme {
           minimumSize: const Size(100, 50),
           backgroundColor: AppColors.secondaryButton,
           shape: RoundedRectangleBorder(
-            borderRadius: AppStyle.borderCircular,
+            borderRadius: .circular(50),
           ),
         ),
       ),

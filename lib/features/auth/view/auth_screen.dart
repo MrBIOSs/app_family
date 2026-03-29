@@ -4,6 +4,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../../ui/constants/constants.dart';
 import '../../../ui/widgets/widgets.dart';
 import '../../../utils/extensions/context_extension.dart';
+import 'login_screen.dart';
+import 'registration_screen.dart';
 
 class AuthScreen extends StatelessWidget {
   const AuthScreen({super.key});
@@ -33,14 +35,22 @@ class AuthScreen extends StatelessWidget {
                 GradientButton(
                   width: 174,
                   label: 'Регистрация',
-                  onTap: (){},
+                  onTap: (){
+                    Navigator.of(context).push(
+                      MaterialPageRoute(builder: (context) => const RegisterScreen()),
+                    );
+                  },
                 ),
                 const SizedBox(height: 16),
                 SizedBox(
                   height: 50,
                   width: 174,
                   child: FilledButton(
-                    onPressed: (){},
+                    onPressed: (){
+                      Navigator.of(context).push(
+                        MaterialPageRoute(builder: (context) => const LoginScreen()),
+                      );
+                    },
                     child: Text(
                       'Войти',
                       style: context.textTheme.bodyLarge,
