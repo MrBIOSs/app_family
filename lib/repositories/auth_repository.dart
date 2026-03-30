@@ -15,6 +15,7 @@ class AuthRepository {
   static const _keyGender = 'user_gender';
   static const _keyBirthDate = 'user_birth_date';
   static const _keyPhotoPath = 'user_photo_path';
+  static const _adminMail = 'admin@mail.ru';
 
   late SharedPreferences _prefs;
   late SharePlus _sharePlus;
@@ -26,8 +27,9 @@ class AuthRepository {
     _sharePlus = SharePlus.instance;
   }
 
+  String? get adminEmail => _adminMail;
   String? get currentUserEmail => _unverifiedEmail;
-  String? get verifiedUserEmail => _prefs.getString(_keyEmail) ?? 'admin@mail.ru';
+  String? get verifiedUserEmail => _prefs.getString(_keyEmail) ?? _adminMail;
   String? get userName => _prefs.getString(_keyName);
   String? get gender => _prefs.getString(_keyGender);
   DateTime? get birthDate {
@@ -70,7 +72,9 @@ class AuthRepository {
   Future<bool> verifyOtp(String code) async {
     if (_lastGeneratedOtp != code) return false;
 
-    await _prefs.setString(_keyEmail, _unverifiedEmail!.toLowerCase());
+    if (verifiedUserEmail != _adminMail) {
+      await _prefs.setString(_keyEmail, _unverifiedEmail!.toLowerCase());
+    }
     return true;
   }
 
