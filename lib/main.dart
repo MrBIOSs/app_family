@@ -1,9 +1,8 @@
-import 'package:app_family/features/profile/view/partner_screen.dart';
-import 'package:app_family/repositories/auth_repository.dart';
 import 'package:flutter/material.dart';
 
-// import 'features/auth/view/auth_screen.dart';
+import 'features/auth/view/auth_screen.dart';
 import 'features/profile/view/profile_screen.dart';
+import 'repositories/auth_repository.dart';
 import 'ui/theme/theme.dart';
 
 void main() async {
@@ -14,7 +13,7 @@ void main() async {
 
   final bool isLoggedIn = authRepo.verifiedUserEmail != null;
 
-  runApp(FamilyApp(initialScreen: isLoggedIn ? const ProfileScreen() : const PartnerScreen()));
+  runApp(FamilyApp(initialScreen: isLoggedIn ? const ProfileScreen() : const AuthScreen()));
 }
 
 class FamilyApp extends StatelessWidget {
