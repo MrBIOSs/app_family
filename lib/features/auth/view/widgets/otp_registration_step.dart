@@ -6,6 +6,7 @@ import '../../../../repositories/auth_repository.dart';
 import '../../../../ui/constants/app_colors.dart';
 import '../../../../ui/widgets/app_text_field.dart';
 import '../../../../utils/extensions/context_extension.dart';
+import '../../../../utils/top_snack_bar.dart';
 
 class OtpRegistrationStep extends StatefulWidget {
   const OtpRegistrationStep({super.key, required this.onVerified});
@@ -98,9 +99,7 @@ class OtpRegistrationStepState extends State<OtpRegistrationStep> {
 
   Future<void> verifyCode() async {
     if (_otpController.text.length < 4) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Код слишком короткий')),
-      );
+      TopSnackBar.show(context, 'Код слишком короткий');
       return;
     }
 
@@ -108,9 +107,7 @@ class OtpRegistrationStepState extends State<OtpRegistrationStep> {
 
     if (!mounted) return;
     if (!isVerified) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Неверный код!')),
-      );
+      TopSnackBar.show(context, 'Неверный код!');
       return;
     }
     widget.onVerified();

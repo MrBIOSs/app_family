@@ -8,6 +8,7 @@ import 'package:uuid/uuid.dart';
 import '../../../../repositories/auth_repository.dart';
 import '../../../../ui/constants/app_colors.dart';
 import '../../../../utils/extensions/context_extension.dart';
+import '../../../../utils/top_snack_bar.dart';
 
 class AddPhotoStep extends StatefulWidget {
   const AddPhotoStep({super.key, required this.onComplete});
@@ -69,9 +70,7 @@ class AddPhotoStepState extends State<AddPhotoStep> {
 
   Future<void> submitPhoto() async {
     if (_imageFile == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Пожалуйста, добавьте фото профиля')),
-      );
+      TopSnackBar.show(context, 'Пожалуйста, добавьте фото профиля');
       return;
     }
     widget.onComplete();

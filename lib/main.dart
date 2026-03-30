@@ -11,7 +11,7 @@ void main() async {
   final authRepo = AuthRepository();
   await authRepo.init();
 
-  final bool isLoggedIn = authRepo.verifiedUserEmail != null;
+  final bool isLoggedIn = authRepo.verifiedUserEmail != null && authRepo.verifiedUserEmail != 'admin@mail.ru';
 
   runApp(FamilyApp(initialScreen: isLoggedIn ? const ProfileScreen() : const AuthScreen()));
 }

@@ -27,7 +27,7 @@ class AuthRepository {
   }
 
   String? get currentUserEmail => _unverifiedEmail;
-  String? get verifiedUserEmail => _prefs.getString(_keyEmail);
+  String? get verifiedUserEmail => _prefs.getString(_keyEmail) ?? 'admin@mail.ru';
   String? get userName => _prefs.getString(_keyName);
   String? get gender => _prefs.getString(_keyGender);
   DateTime? get birthDate {

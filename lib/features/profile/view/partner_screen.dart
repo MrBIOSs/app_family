@@ -1,4 +1,3 @@
-import 'package:app_family/features/profile/view/profile_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -6,6 +5,7 @@ import '../../../repositories/auth_repository.dart';
 import '../../../ui/constants/constants.dart';
 import '../../../ui/widgets/widgets.dart';
 import '../../../utils/extensions/context_extension.dart';
+import 'profile_screen.dart';
 
 class PartnerScreen extends StatefulWidget {
   const PartnerScreen({super.key});

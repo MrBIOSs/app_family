@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../repositories/auth_repository.dart';
 import '../../../../ui/constants/app_colors.dart';
 import '../../../../ui/widgets/widgets.dart';
+import '../../../../utils/top_snack_bar.dart';
 
 class PersonalInfoStep extends StatefulWidget {
   const PersonalInfoStep({super.key, required this.onComplete});
@@ -121,9 +122,7 @@ class PersonalInfoStepState extends State<PersonalInfoStep> {
   Future<void> submitForm() async {
     if (!_formKey.currentState!.validate()) return;
     if (_selectedDate == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Пожалуйста, выберите дату рождения')),
-      );
+      TopSnackBar.show(context, 'Пожалуйста, выберите дату рождения');
       return;
     }
 

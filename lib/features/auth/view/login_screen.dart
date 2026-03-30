@@ -5,6 +5,7 @@ import '../../../repositories/auth_repository.dart';
 import '../../../ui/constants/constants.dart';
 import '../../../ui/widgets/widgets.dart';
 import '../../../utils/extensions/context_extension.dart';
+import '../../../utils/top_snack_bar.dart';
 import '../../profile/view/profile_screen.dart';
 
 enum LoginStep { email, otp }
@@ -147,9 +148,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
     if (mounted == false) return;
     if (!isVerified) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Неверный код. Попробуйте еще раз')),
-      );
+      TopSnackBar.show(context, 'Неверный код. Попробуйте еще раз');
       return;
     }
 
