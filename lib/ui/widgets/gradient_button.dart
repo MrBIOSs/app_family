@@ -9,10 +9,12 @@ class GradientButton extends StatelessWidget {
     required this.width,
     required this.onTap,
     required this.label,
+    this.height = 50,
     this.gradientColors = AppColors.gradientButton,
   });
 
   final double width;
+  final double height;
   final List<Color> gradientColors;
   final VoidCallback onTap;
   final String label;
@@ -21,7 +23,7 @@ class GradientButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: width,
-      height: 50,
+      height: height,
       decoration: BoxDecoration(
         borderRadius: .circular(50),
         gradient: LinearGradient(

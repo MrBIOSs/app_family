@@ -14,13 +14,37 @@ abstract class AppTheme {
 
       fontFamily: GoogleFonts.inter().fontFamily,
       textTheme: const TextTheme(
+        titleLarge: TextStyle(
+          fontSize: 28,
+          fontWeight: .w700,
+        ),
         displayMedium: TextStyle(
           fontSize: 22,
           fontWeight: .w700,
           color: Colors.black,
         ),
+        titleSmall: TextStyle(
+          fontSize: 20,
+          fontWeight: .w400,
+          color: Colors.black,
+        ),
+        headlineSmall: TextStyle(
+          fontSize: 18,
+          fontWeight: .w600,
+          color: Colors.black,
+        ),
         bodyLarge: TextStyle(
           fontSize: 16,
+          fontWeight: .w400,
+          color: Colors.black,
+        ),
+        labelLarge: TextStyle(
+          fontSize: 15,
+          fontWeight: .w400,
+          color: Colors.black,
+        ),
+        bodyMedium: TextStyle(
+          fontSize: 14,
           fontWeight: .w400,
           color: Colors.black,
         ),

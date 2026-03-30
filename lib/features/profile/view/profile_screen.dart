@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 
 import '../../../repositories/auth_repository.dart';
@@ -11,7 +13,11 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final authRepo = AuthRepository();
-    final email = authRepo.currentUserEmail ?? 'Email не найден';
+    final email = authRepo.verifiedUserEmail ?? 'Email не найден';
+    final name = authRepo.userName ?? 'Нет имени';
+    final gender = authRepo.gender ?? 'Нет пола';
+    final birthDate = authRepo.birthDate ?? 'Нет даты';
+    final imagePath = authRepo.userPhotoPath;
 
     return Scaffold(
       body: GradientBackground(
@@ -34,21 +40,29 @@ class ProfileScreen extends StatelessWidget {
                     borderRadius: .circular(24),
                   ),
                   child: Column(
+                    spacing: 4,
                     children: [
-                      Text(
-                        'Ваш аккаунт',
-                        style: context.textTheme.bodyLarge?.copyWith(
-                          color: Colors.grey,
-                          fontSize: 14,
-                        ),
+                      CircleAvatar(
+                        radius: 50,
+                        child: imagePath != null
+                            ? ClipRRect(
+                          clipBehavior: .hardEdge,
+                          borderRadius: .circular(50),
+                          child: Image.file(File(imagePath), fit: .cover),
+                        )
+                            : const Icon(Icons.person, size: 50),
                       ),
-                      const SizedBox(height: 4),
-                      Text(
-                        email,
-                        style: context.textTheme.bodyLarge?.copyWith(
-                          fontWeight: .bold,
-                        ),
-                      ),
+                      _label('Почта:', context),
+                      _value(email, context),
+
+                      _label('Имя:', context),
+                      _value(name, context),
+
+                      _label('Пол:', context),
+                      _value(gender, context),
+
+                      _label('Дата рождения:', context),
+                      _value(birthDate.toString(), context),
                     ],
                   ),
                 ),
@@ -72,34 +86,31 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
-  void _onLogout(BuildContext context) async {
-    print('--- Нажали кнопку Выйти ---');
-    try {
-      await AuthRepository().logout();
-      print('--- Данные из SharedPreferences удалены ---');
-
-      if (!context.mounted) {
-        print('--- Ошибка: Context больше не валиден ---');
-        return;
-      }
-
-      Navigator.of(context).pushAndRemoveUntil(
-        MaterialPageRoute(builder: (context) => const AuthScreen()),
-            (route) => false,
-      );
-      print('--- Навигация вызвана ---');
-    } catch (e) {
-      print('--- ОШИБКА ПРИ ВЫХОДЕ: $e ---');
-    }
+  Widget _label(String label, BuildContext context) {
+    return Text(
+      label,
+      style: context.textTheme.bodyLarge?.copyWith(
+        color: Colors.grey,
+        fontSize: 14,
+      ),
+    );
+  }
+  Widget _value(String value, BuildContext context) {
+    return Text(
+      value,
+      style: context.textTheme.bodyLarge?.copyWith(
+        fontWeight: .bold,
+      ),
+    );
   }
 
-  // void _onLogout(BuildContext context) async {
-  //   await AuthRepository().logout();
-  //   if (context.mounted) {
-  //     Navigator.of(context).pushAndRemoveUntil(
-  //       MaterialPageRoute(builder: (context) => const AuthScreen()),
-  //           (route) => false,
-  //     );
-  //   }
-  // }
+  void _onLogout(BuildContext context) async {
+    await AuthRepository().logout();
+    if (!context.mounted) return;
+
+    Navigator.of(context).pushAndRemoveUntil(
+      MaterialPageRoute(builder: (context) => const AuthScreen()),
+          (route) => false,
+    );
+  }
 }

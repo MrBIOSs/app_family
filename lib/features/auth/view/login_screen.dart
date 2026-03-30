@@ -44,6 +44,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       key: _formKey,
                       child: Column(
                         children: [
+                          const SizedBox(height: 24),
                           SvgPicture.asset(AppImages.deliteSvg, height: 47),
                           const Spacer(flex: 2),
                           if (_currentStep == LoginStep.otp)...[
@@ -69,12 +70,13 @@ class _LoginScreenState extends State<LoginScreen> {
                                     key: const ValueKey('email_field'),
                                     controller: _emailController,
                                     keyboardType: .emailAddress,
-                                    label: 'Email*',
+                                    label: 'Email',
+                                    isRequired: true,
                                     validator: (value) {
                                       if (value == null || !value.contains('@')) {
                                         return 'Введите корректный email';
                                       }
-                                      if (_authRepository.currentUserEmail != value.trim().toLowerCase()) {
+                                      if (_authRepository.verifiedUserEmail != value.trim().toLowerCase()) {
                                         return 'Пользователь не найден';
                                       }
 
@@ -136,13 +138,15 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   void _handleEmailStep() {
-    final otp = _authRepository.generateOtp();
-    debugPrint('*** OTP CODE: $otp ***');
+    _authRepository.generateOtp();
     _currentStep = LoginStep.otp;
   }
 
-  void _handleOtpStep() {
-    if (!_authRepository.verifyOtp(_otpController.text)) {
+  Future<void> _handleOtpStep() async {
+    var isVerified = await _authRepository.verifyOtp(_otpController.text);
+
+    if (mounted == false) return;
+    if (!isVerified) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Неверный код. Попробуйте еще раз')),
       );
@@ -154,5 +158,12 @@ class _LoginScreenState extends State<LoginScreen> {
       MaterialPageRoute(builder: (context) => const ProfileScreen()),
           (route) => false,
     );
+  }
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _otpController.dispose();
+    super.dispose();
   }
 }

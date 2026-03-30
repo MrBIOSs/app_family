@@ -19,6 +19,7 @@ class AuthScreen extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Column(
               children: [
+                const SizedBox(height: 24),
                 SvgPicture.asset(AppImages.deliteSvg),
                 const Spacer(flex: 2),
                 Text(
